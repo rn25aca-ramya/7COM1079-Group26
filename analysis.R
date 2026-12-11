@@ -36,13 +36,15 @@ draw_histogram <- function() {
   x <- sub$DeathRate
   top <- ceiling(max(hist(x, breaks = 15, plot = FALSE)$counts) / 5) * 5   # y-axis covers tallest bar
   h <- hist(x, breaks = 15, col = "#deebf7", border = "black",
-            ylim = c(0, top),
+            ylim = c(0, top), xlim = c(0, 18), xaxt = "n",   # x-axis extends beyond the data
             main = "Distribution of COVID-19 deaths per 100 confirmed cases\n(Europe and Africa, n = 104 countries)",
             xlab = "COVID-19 deaths per 100 confirmed cases (%)",
             ylab = "Frequency (number of countries)")
+  axis(1, at = seq(0, 18, 2))
   xfit <- seq(min(x), max(x), length = 200)
   yfit <- dnorm(xfit, mean = mean(x), sd = sd(x)) * diff(h$mids[1:2]) * length(x)
   lines(xfit, yfit, col = "blue", lwd = 2)   # normal curve overlay
+  legend("topright", legend = "Normal curve", col = "blue", lwd = 2, bty = "n")
 }
 
 # 1. Boxplot (shows outliers) - on screen and saved as PNG
